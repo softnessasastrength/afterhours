@@ -38,6 +38,11 @@ jobs:
         run: scripts/build-deb.sh dist/deb
       - name: Inspect Debian package
         run: dpkg-deb --info dist/deb/*.deb
+      - name: Smoke-test packaged renderer
+        run: |
+          dpkg-deb -x dist/deb/*.deb "$RUNNER_TEMP/afterhours-package"
+          "$RUNNER_TEMP/afterhours-package/opt/afterhours/afterhours" render "$RUNNER_TEMP/smoke.wav" --seconds 1
+          test -s "$RUNNER_TEMP/smoke.wav"
       - uses: actions/upload-artifact@v4
         with:
           name: afterhours-deb-amd64
