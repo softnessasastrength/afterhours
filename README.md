@@ -40,6 +40,26 @@ python scripts/analyze.py demo/snowy-afternoon.wav
 
 Preferences and feedback live in `$XDG_DATA_HOME/afterhours/library.sqlite3`, or `~/.local/share/afterhours/library.sqlite3` by default. Removing that file resets local preferences.
 
+## Debian packages and CI
+
+GitHub Actions runs the tests and builds an amd64 `.deb` on Ubuntu 24.04 for pushes to main, pull requests and manual runs. Download the package from the workflow run’s artifacts. Version tags such as `v0.1.0` also publish a GitHub Release after checking the package version matches `pyproject.toml`.
+
+On Ubuntu 24.04 or a compatible newer system, install a downloaded package with
+
+```bash
+sudo apt install ./afterhours-radio_0.1.0_amd64.deb
+afterhours
+```
+
+To build locally, activate the Python environment from the installation instructions and run
+
+```bash
+python -m pip install -e '.[test]' pyinstaller
+scripts/build-deb.sh
+```
+
+The package bundles Python and Qt under `/opt/afterhours`. The package depends on system audio and graphics libraries. Packages built on newer distributions may require that distribution’s newer glibc. The CI build targets amd64 and Ubuntu 24.04.
+
 ## Pixel-art scenes
 
 The animated room responds to the mood, weather layers and live audio level. Snow and rain move across the window, and the fireplace flickers when enabled. Without a fireplace, the room shows a bookshelf. Use **Fullscreen scene** for a distraction-free view and press Escape to leave. CRT scanlines can be toggled and are saved locally.

@@ -1,0 +1,25 @@
+name: afterhours-radio
+base: core24
+version: '0.1.0'
+summary: Local procedural lo-fi radio
+description: |
+  A desktop radio with original synthesized music and atmospheric soundscapes.
+grade: devel
+confinement: strict
+apps:
+  afterhours:
+    command: bin/afterhours
+    extensions: [gnome]
+    plugs: [audio-playback, home]
+parts:
+  afterhours:
+    plugin: python
+    source: .
+    python-packages: []
+    stage-packages:
+      - libportaudio2
+      - libsndfile1
+      - libgl1
+      - libegl1
+      - libxkbcommon0
+      - libxcb-cursor0

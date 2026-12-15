@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Afterhours
+Comment=Local procedural lo-fi radio
+Exec=afterhours
+Icon=afterhours
+Terminal=false
+Categories=AudioVideo;Audio;Music;
